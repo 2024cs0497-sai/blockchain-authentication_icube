@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Issuer Portal</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 18px;
+            background: linear-gradient(90deg, #22d3ee, #38bdf8);
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.35s ease;
+            display: none;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(34,211,238,0.6);
+        }
+
+        .submit-btn.show {
+            display: block;
+        }
+
+        .status-text {
+            margin-top: 25px;
+            font-size: 1.05rem;
+            color: #22d3ee;
+            display: none;
+        }
+
+        .status-text.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-network"></canvas>
+
+<div class="container">
+    <h1 class="title">Document Issuer Portal</h1>
+
+    <p class="subtitle" style="max-width:650px;margin:auto;">
+        Upload official documents once and make them
+        <strong>tamper-proof and instantly verifiable</strong>
+        by employers, institutions, or authorities.
+    </p>
+
+    <div class="upload-box">
+        <label class="upload-area">
+            <input id="fileInput" type="file" accept="application/pdf">
+            <div class="upload-icon">⬆️</div>
+            <h3 id="uploadText">Upload Official Document</h3>
+            <p>Click to select or drag & drop the file</p>
+            <span>Supported format: PDF</span>
+        </label>
+
+        <!-- Submit Button -->
+        <button id="submitBtn" class="submit-btn">
+            Submit Document for Verification
+        </button>
+    </div>
+
+    <!-- Status -->
+    <p id="status" class="status-text">
+        ✔ Document submitted successfully. Verification code generated.
+    </p>
+</div>
+
+<script src="network.js"></script>
+<script>
+const fileInput = document.getElementById("fileInput");
+const submitBtn = document.getElementById("submitBtn");
+const uploadText = document.getElementById("uploadText");
+const status = document.getElementById("status");
+
+fileInput.addEventListener("change", () => {
+    if (fileInput.files.length > 0) {
+        uploadText.textContent = "File Selected ✔";
+        submitBtn.classList.add("show");
+    }
+});
+
+submitBtn.addEventListener("click", () => {
+    status.classList.add("show");
+});
+</script>
+
+</body>
+</html>
